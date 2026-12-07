@@ -106,7 +106,7 @@ export default function Home() {
       </section>
 
       {/* Gallery preview */}
-      <section className="py-24 px-6 bg-[#0c0c0c]/10 border-t border-[#121212]/50 relative">
+      <section className="pt-24 pb-10 px-6 bg-[#0c0c0c]/10 border-t border-[#121212]/50 relative">
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="font-heading text-4xl md:text-5xl mb-6 text-[#c8ff00] tracking-wider uppercase">
             Galeria

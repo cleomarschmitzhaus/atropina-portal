@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function MusicaPage() {
   return (
-    <div className="max-w-5xl mx-auto px-6 py-16 relative">
+    <div className="max-w-5xl mx-auto px-6 pt-16 pb-10 relative">
       {/* Background decoration */}
       <div className="absolute top-1/4 right-5 w-[300px] h-[300px] bg-[#8b0000]/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
 

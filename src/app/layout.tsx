@@ -1,22 +1,9 @@
 import type { Metadata } from 'next';
-import { Bebas_Neue, Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import AudioPlayer from '@/components/AudioPlayer';
 import SchemaOrg from '@/components/SchemaOrg';
 import { BackgroundSlideshow } from '@/components/BackgroundSlideshow';
-
-const bebas = Bebas_Neue({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-heading',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-body',
-});
 
 export const metadata: Metadata = {
   title: {
@@ -48,16 +35,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${bebas.variable} ${inter.variable}`}>
+    <html lang="pt-BR">
       <body className="text-[#c8ff00] min-h-screen font-body antialiased flex flex-col relative bg-black">
         <MusicProvider>
           <SchemaOrg />
           <BackgroundSlideshow />
           <Header />
-          <main className="flex-grow pt-16 pb-24 relative z-10">
+          <main className="flex-grow pt-16 relative z-10">
             {children}
           </main>
-          <Footer />
           <AudioPlayer />
         </MusicProvider>
       </body>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BAND_MEMBERS } from '@/lib/constants';
+import { BAND_MEMBERS, FORMER_MEMBERS } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'História',
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function HistoriaPage() {
   return (
-    <div className="max-w-5xl mx-auto px-6 py-16 relative">
+    <div className="max-w-5xl mx-auto px-6 pt-16 pb-10 relative">
       {/* Background Glows */}
       <div className="absolute top-10 left-10 w-[250px] h-[250px] bg-[#8b0000]/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
       <div className="absolute bottom-20 right-10 w-[200px] h-[200px] bg-[#c8ff00]/5 rounded-full blur-[90px] pointer-events-none z-0"></div>
@@ -33,12 +33,12 @@ export default function HistoriaPage() {
           <div className="flex items-center gap-3 border-b border-[#262626] pb-3 mb-6">
             <span className="w-2 h-2 bg-[#8b0000] animate-pulse"></span>
             <h2 className="font-heading text-2xl md:text-3xl text-[#c8ff00] uppercase tracking-wider">
-              As Origens <span className="text-[#8b0000] font-mono text-lg md:text-xl">(1996–2001)</span>
+              As Origens <span className="text-[#8b0000] font-mono text-lg md:text-xl">(1996–2004)</span>
             </h2>
           </div>
 
           <p className="first-letter:text-5xl first-letter:font-heading first-letter:text-[#8b0000] first-letter:mr-3 first-letter:float-left first-letter:font-bold">
-            A banda Atropina nasceu em 1996 na cidade de Teutônia, no Rio Grande do Sul, criada por um grupo de amigos ainda na escola. O objetivo desde o início era fazer um som pesado e agressivo, com letras em português que criticam duramente a igreja e o controle da sociedade pelas religiões.
+            A banda Atropina nasceu em 1996 na cidade de Teutônia, no Rio Grande do Sul, criada por um grupo de amigos ainda na escola. O objetivo desde o início era fazer um som pesado e agressivo, com letras em português que criticam duramente a igreja e o controle da sociedade pelas religiões. Essa fase formativa contou com <strong>Augusto Schäffer</strong> no baixo (1996–2001), <strong>Fábio Schäffer</strong> na bateria (1996–2003) e <strong>Leonidas Rübenich</strong> nas guitarras e vocais (1996–2004).
           </p>
 
           <p>
@@ -46,7 +46,11 @@ export default function HistoriaPage() {
           </p>
 
           <p>
-            Em 2001, lançaram o primeiro disco completo, <em>“Santos de Porcelana”</em>, que também ganhou uma versão em Portugal. O álbum marcou a fase mais brutal desse início e permitiu que a banda tocasse em vários festivais no sul do Brasil.
+            Em 2001, lançaram o primeiro disco completo, <em>“Santos de Porcelana”</em>, que também ganhou uma versão em Portugal, encerrando o ciclo de Augusto Schäffer no baixo. O álbum marcou a fase mais brutal desse início e permitiu que a banda tocasse em vários festivais no sul do Brasil.
+          </p>
+
+          <p>
+            Em 2003, após a saída de Fábio Schäffer, <strong>Mano</strong> atuou na bateria como músico de sessão, sendo sucedido ainda no mesmo ano por <strong>Mateus Perotti</strong> (2003–2007). Em 2004, com o fechamento do ciclo de Leonidas Rübenich, <strong>Samuel Heemann</strong> assumiu os vocais naquele ano de transição.
           </p>
         </section>
 
@@ -60,7 +64,7 @@ export default function HistoriaPage() {
           </div>
 
           <p className="border-l-2 border-[#8b0000] pl-4 italic text-[#c8ff00]/90 bg-[#8b0000]/5 py-2">
-            Entre 2004 e 2007, os integrantes resolveram criar um novo projeto chamado <strong>Legis Edax</strong>, que tocava um metal ainda mais pesado e com letras em inglês. Com esse nome, lançaram um trabalho chamado <em>“Hideous Manipulation”</em> apenas na internet. O projeto acabou encerrado em 2008 por motivos pessoais. Hoje, os músicos encaram essa fase como parte da própria história da Atropina, servindo como uma transição para um som mais pesado.
+            Entre 2004 e 2007, os integrantes resolveram criar um novo projeto chamado <strong>Legis Edax</strong>, que tocava um metal ainda mais pesado e com letras em inglês, mantendo Mateus Perotti na bateria até 2007. Com esse nome, lançaram um trabalho chamado <em>“Hideous Manipulation”</em> apenas na internet. O projeto acabou encerrado em 2008 por motivos pessoais. Hoje, os músicos encaram essa fase como parte da própria história da Atropina, servindo como uma transição para um som mais pesado.
           </p>
         </section>
 
@@ -74,7 +78,7 @@ export default function HistoriaPage() {
           </div>
 
           <p>
-            Após quatro anos parada, a Atropina voltou com força total em 2012, resgatando seu nome original, o estilo pesado e as letras em português. O baterista Mateus Perotti retornou à banda em 2014 e ficou até 2018, período em que a banda gravou dois álbuns importantes:
+            Após quatro anos parada, a Atropina voltou com força total em 2012, resgatando seu nome original, o estilo pesado e as letras em português. Na retomada, <strong>Cleiton Lerner</strong> assumiu o baixo entre 2012 e 2013, enquanto o baterista <strong>Mateus Perotti</strong> retornou à banda para uma longa segunda passagem (2012–2019), período em que a banda gravou dois álbuns importantes:
           </p>
 
           <ul className="space-y-3 pl-4 border-l border-[#262626] my-4 font-mono text-sm md:text-base">
@@ -93,7 +97,7 @@ export default function HistoriaPage() {
           </ul>
 
           <p>
-            Posteriormente, o jovem Gian Rossi assumiu as baquetas para gravar o álbum <em>Prego em Carne Podre</em> (2021), trabalho produzido durante a pandemia que retrata um mundo que finalmente deixa de seguir as regras religiosas. O disco fez muito sucesso no Brasil e no exterior, sendo eleito um dos melhores álbuns de metal do mundo pela revista portuguesa <em>World of Metal</em>.
+            Entre 2020 e 2022, o jovem <strong>Gian Rossi</strong> assumiu as baquetas e gravou o álbum <em>Prego em Carne Podre</em> (2021), trabalho produzido durante a pandemia que retrata um mundo que finalmente deixa de seguir as regras religiosas. O disco fez muito sucesso no Brasil e no exterior, sendo eleito um dos melhores álbuns de metal do mundo pela revista portuguesa <em>World of Metal</em>.
           </p>
 
           <p>
@@ -108,10 +112,10 @@ export default function HistoriaPage() {
         </section>
       </div>
 
-      {/* Seção Integrantes */}
-      <section className="relative z-10">
-        <h2 className="font-heading text-4xl text-center text-[#c8ff00] mb-12 uppercase tracking-widest">
-          Integrantes da banda
+      {/* Seção Formação Atual */}
+      <section className="relative z-10 mb-16">
+        <h2 className="font-heading text-4xl text-center text-[#c8ff00] mb-10 uppercase tracking-widest">
+          Formação Atual
         </h2>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
@@ -127,6 +131,36 @@ export default function HistoriaPage() {
                 {member.name}
               </h3>
               
+              <p className="text-neutral-500 font-mono text-[11px] uppercase tracking-wider">
+                {member.role}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Seção Ex-Integrantes em Ordem Cronológica */}
+      <section className="relative z-10">
+        <h2 className="font-heading text-3xl md:text-4xl text-center text-[#c8ff00] mb-10 uppercase tracking-widest">
+          Ex-Integrantes
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {FORMER_MEMBERS.map((member) => (
+            <div
+              key={member.name}
+              className="bg-[#0f0f0f]/40 border border-[#1a1a1a] p-5 text-center hover:border-[#8b0000] hover:shadow-[0_0_15px_rgba(139,0,0,0.15)] transition-all duration-300 relative overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#8b0000]/60 to-transparent"></div>
+
+              <span className="inline-block font-mono text-[11px] text-[#8b0000] font-bold tracking-widest uppercase mb-2">
+                {member.period}
+              </span>
+
+              <h3 className="font-heading text-2xl text-[#c8ff00] mb-1">
+                {member.name}
+              </h3>
+
               <p className="text-neutral-500 font-mono text-[11px] uppercase tracking-wider">
                 {member.role}
               </p>

@@ -32,7 +32,7 @@ export default function GaleriaPage() {
   }, []);
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-12">
+    <div className="max-w-6xl mx-auto px-6 pt-12 pb-10">
       <h1 className="font-heading text-5xl md:text-6xl text-[#8b0000] mb-4 text-center uppercase">
         Galeria
       </h1>
