@@ -77,7 +77,7 @@ export default function Home() {
             <p className="text-[#c8ff00]/80 mb-8 text-base md:text-lg leading-relaxed font-body">
               Nossa música é a trilha sonora para o caos, o declínio da humanidade e a escuridão que 
               habita a mente humana. Uma parede sonora implacável, feita para esmagar dogmas e libertar 
-              espíritos.
+              mentes.
             </p>
             <Link
               href="/historia"

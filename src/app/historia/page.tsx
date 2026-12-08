@@ -38,7 +38,7 @@ export default function HistoriaPage() {
           </div>
 
           <p className="first-letter:text-5xl first-letter:font-heading first-letter:text-[#8b0000] first-letter:mr-3 first-letter:float-left first-letter:font-bold">
-            A banda Atropina nasceu em 1996 na cidade de Teutônia, no Rio Grande do Sul, criada por um grupo de amigos ainda na escola. O objetivo desde o início era fazer um som pesado e agressivo, com letras em português que criticam duramente a igreja e o controle da sociedade pelas religiões. Essa fase formativa contou com <strong>Augusto Schäffer</strong> no baixo (1996–2001), <strong>Fábio Schäffer</strong> na bateria (1996–2003) e <strong>Leonidas Rübenich</strong> nas guitarras e vocais (1996–2004).
+            A banda Atropina nasceu em 1996 na cidade de Teutônia, no Rio Grande do Sul, criada por um grupo de amigos ainda na escola. O objetivo desde o início era fazer um som pesado e agressivo, com letras em português que criticam duramente a igreja e o controle da sociedade pelas religiões. Essa fase formativa já contava desde o início com <strong>Alex Alves</strong> na guitarra — integrante fundador que permanece na banda até hoje — ao lado de <strong>Augusto Schäffer</strong> no baixo (1996–2001), <strong>Fábio Schäffer</strong> na bateria (1996–2003) e <strong>Leonidas Rübenich</strong> nas guitarras e vocais (1996–2004).
           </p>
 
           <p>
@@ -46,11 +46,11 @@ export default function HistoriaPage() {
           </p>
 
           <p>
-            Em 2001, lançaram o primeiro disco completo, <em>“Santos de Porcelana”</em>, que também ganhou uma versão em Portugal, encerrando o ciclo de Augusto Schäffer no baixo. O álbum marcou a fase mais brutal desse início e permitiu que a banda tocasse em vários festivais no sul do Brasil.
+            Em 2001, lançaram o primeiro disco completo, <em>“Santos de Porcelana”</em>, que também ganhou uma versão em Portugal, encerrando o ciclo de Augusto Schäffer. Logo após o lançamento do álbum, <strong>Murillo &quot;Ogro&quot; Rocha</strong> entrou na banda assumindo o baixo para os shows dessa fase, permanecendo como baixista até o período do projeto Legis Edax. O disco marcou a fase mais brutal desse início e permitiu que a banda tocasse em vários festivais no sul do Brasil.
           </p>
 
           <p>
-            Em 2003, após a saída de Fábio Schäffer, <strong>Mano</strong> atuou na bateria como músico de sessão, sendo sucedido ainda no mesmo ano por <strong>Mateus Perotti</strong> (2003–2007). Em 2004, com o fechamento do ciclo de Leonidas Rübenich, <strong>Samuel Heemann</strong> assumiu os vocais naquele ano de transição.
+            Em 2003, após a saída de Fábio Schäffer, <strong>Roberto M.</strong> atuou na bateria como músico de sessão, sendo sucedido ainda no mesmo ano por <strong>Mateus Perotti</strong> (2003–2007). Em 2004, com o fechamento do ciclo de Leonidas Rübenich, <strong>Samuel Heemann</strong> assumiu os vocais naquele ano de transição.
           </p>
         </section>
 
@@ -64,7 +64,7 @@ export default function HistoriaPage() {
           </div>
 
           <p className="border-l-2 border-[#8b0000] pl-4 italic text-[#c8ff00]/90 bg-[#8b0000]/5 py-2">
-            Entre 2004 e 2007, os integrantes resolveram criar um novo projeto chamado <strong>Legis Edax</strong>, que tocava um metal ainda mais pesado e com letras em inglês, mantendo Mateus Perotti na bateria até 2007. Com esse nome, lançaram um trabalho chamado <em>“Hideous Manipulation”</em> apenas na internet. O projeto acabou encerrado em 2008 por motivos pessoais. Hoje, os músicos encaram essa fase como parte da própria história da Atropina, servindo como uma transição para um som mais pesado.
+            Entre 2004 e 2007, os integrantes resolveram criar um novo projeto chamado <strong>Legis Edax</strong>, que tocava um metal ainda mais pesado e com letras em inglês, mantendo Murillo Rocha no baixo e Mateus Perotti na bateria até 2007. Com esse nome, lançaram um trabalho chamado <em>“Hideous Manipulation”</em> apenas na internet. O projeto acabou encerrado em 2008 por motivos pessoais. Hoje, os músicos encaram essa fase como parte da própria história da Atropina, servindo como uma transição para um som mais pesado.
           </p>
         </section>
 
@@ -78,7 +78,7 @@ export default function HistoriaPage() {
           </div>
 
           <p>
-            Após quatro anos parada, a Atropina voltou com força total em 2012, resgatando seu nome original, o estilo pesado e as letras em português. Na retomada, <strong>Cleiton Lerner</strong> assumiu o baixo entre 2012 e 2013, enquanto o baterista <strong>Mateus Perotti</strong> retornou à banda para uma longa segunda passagem (2012–2019), período em que a banda gravou dois álbuns importantes:
+            Após quatro anos parada, a Atropina voltou com força total em 2012, resgatando seu nome original, o estilo pesado e as letras em português. Nessa nova etapa após a Legis Edax, <strong>Murillo &quot;Ogro&quot; Rocha</strong> deixou o baixo para assumir definitivamente os vocais e o baterista <strong>Mateus Perotti</strong> retornou para uma longa segunda passagem (2012–2019). Nas guitarras, <strong>Fernando Müller</strong> entrou em 2012 para formar a dupla ao lado de Alex Alves, enquanto <strong>Cleiton Lerner</strong> assumiu o baixo entre 2012 e 2013, sendo sucedido em 2013 por <strong>Cleomar Schmitzhaus</strong> — vindo, assim como Fernando, da banda <strong>Maskiller</strong>, consolidando a base que gravou dois álbuns importantes nesse período:
           </p>
 
           <ul className="space-y-3 pl-4 border-l border-[#262626] my-4 font-mono text-sm md:text-base">
@@ -97,7 +97,16 @@ export default function HistoriaPage() {
           </ul>
 
           <p>
-            Entre 2020 e 2022, o jovem <strong>Gian Rossi</strong> assumiu as baquetas e gravou o álbum <em>Prego em Carne Podre</em> (2021), trabalho produzido durante a pandemia que retrata um mundo que finalmente deixa de seguir as regras religiosas. O disco fez muito sucesso no Brasil e no exterior, sendo eleito um dos melhores álbuns de metal do mundo pela revista portuguesa <em>World of Metal</em>.
+            Entre 2020 e 2022, o jovem <strong>Gian Rossi</strong> assumiu as baquetas e gravou o álbum <em>Prego em Carne Podre</em> (2021), trabalho produzido durante a pandemia que retrata um mundo que finalmente deixa de seguir as regras religiosas. O disco teve grande repercussão no Brasil e no exterior, figurando na matéria{' '}
+            <a
+              href="https://worldofmetalmag.com/2022/01/16/wom-tops-top-20-death-metal-albums-2021/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#c8ff00] underline decoration-[#8b0000] underline-offset-4 hover:decoration-[#c8ff00] hover:text-white transition-colors font-semibold"
+            >
+              &ldquo;WOM Tops – Top 20 Death Metal Albums 2021&rdquo;
+            </a>{' '}
+            da revista portuguesa <em>World of Metal</em> entre os 20 melhores álbuns de Death Metal do mundo em 2021.
           </p>
 
           <p>

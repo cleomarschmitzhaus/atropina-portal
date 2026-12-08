@@ -63,7 +63,7 @@ export const FORMER_MEMBERS = [
   { name: 'Augusto Schäffer', role: 'Baixo', period: '1996–2001' },
   { name: 'Fábio Schäffer', role: 'Bateria', period: '1996–2003' },
   { name: 'Leonidas Rübenich', role: 'Guitarras e Vocais', period: '1996–2004' },
-  { name: 'Mano', role: 'Bateria (Sessão)', period: '2003' },
+  { name: 'Roberto M.', role: 'Bateria (Sessão)', period: '2003' },
   { name: 'Mateus Perotti', role: 'Bateria', period: '2003–2007, 2012–2019' },
   { name: 'Samuel Heemann', role: 'Vocais', period: '2004' },
   { name: 'Cleiton Lerner', role: 'Baixo', period: '2012–2013' },
