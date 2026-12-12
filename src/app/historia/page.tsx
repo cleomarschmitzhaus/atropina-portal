@@ -38,7 +38,7 @@ export default function HistoriaPage() {
           </div>
 
           <p className="first-letter:text-5xl first-letter:font-heading first-letter:text-[#8b0000] first-letter:mr-3 first-letter:float-left first-letter:font-bold">
-            A banda Atropina nasceu em 1996 na cidade de Teutônia, no Rio Grande do Sul, criada por um grupo de amigos ainda na escola. O objetivo desde o início era fazer um som pesado e agressivo, com letras em português que criticam duramente a igreja e o controle da sociedade pelas religiões. Essa fase formativa já contava desde o início com <strong>Alex Alves</strong> na guitarra — integrante fundador que permanece na banda até hoje — ao lado de <strong>Augusto Schäffer</strong> no baixo (1996–2001), <strong>Fábio Schäffer</strong> na bateria (1996–2003) e <strong>Leonidas Rübenich</strong> nas guitarras e vocais (1996–2004).
+            A banda Atropina nasceu em 1996 na cidade de Teutônia, no Rio Grande do Sul, criada por um grupo de amigos ainda na escola. O objetivo desde o início era fazer um som pesado e agressivo, com letras em português que criticam duramente a igreja e o controle da sociedade pelas religiões. Essa fase formativa já contava desde o início com <strong>Alex Alves</strong> na guitarra — integrante fundador que permanece na banda até hoje — ao lado de <strong>Augusto Schäffer</strong> no baixo (1996–2001), <strong>Fábio Schäffer</strong> na bateria (1996–2003) e <strong>Leônidas Rübenich</strong> nas guitarras e vocais (1996–2008).
           </p>
 
           <p>
@@ -50,7 +50,7 @@ export default function HistoriaPage() {
           </p>
 
           <p>
-            Em 2003, após a saída de Fábio Schäffer, <strong>Roberto M.</strong> atuou na bateria como músico de sessão, sendo sucedido ainda no mesmo ano por <strong>Mateus Perotti</strong> (2003–2007). Em 2004, com o fechamento do ciclo de Leonidas Rübenich, <strong>Samuel Heemann</strong> assumiu os vocais naquele ano de transição.
+            Em 2003, após a saída de Fábio Schäffer, <strong>Roberto M.</strong> atuou na bateria como músico de sessão, sendo sucedido ainda no mesmo ano por <strong>Mateus Perotti</strong> (2003–2007).
           </p>
         </section>
 
@@ -59,12 +59,12 @@ export default function HistoriaPage() {
           <div className="flex items-center gap-3 border-b border-[#262626] pb-3 mb-6">
             <span className="w-2 h-2 bg-[#c8ff00] animate-pulse"></span>
             <h2 className="font-heading text-2xl md:text-3xl text-[#c8ff00] uppercase tracking-wider">
-              A Pausa e o Projeto Legis Edax <span className="text-[#8b0000] font-mono text-lg md:text-xl">(2004–2007)</span>
+              A Pausa e o Projeto Legis Edax <span className="text-[#8b0000] font-mono text-lg md:text-xl">(2004–2008)</span>
             </h2>
           </div>
 
           <p className="border-l-2 border-[#8b0000] pl-4 italic text-[#c8ff00]/90 bg-[#8b0000]/5 py-2">
-            Entre 2004 e 2007, os integrantes resolveram criar um novo projeto chamado <strong>Legis Edax</strong>, que tocava um metal ainda mais pesado e com letras em inglês, mantendo Murillo Rocha no baixo e Mateus Perotti na bateria até 2007. Com esse nome, lançaram um trabalho chamado <em>“Hideous Manipulation”</em> apenas na internet. O projeto acabou encerrado em 2008 por motivos pessoais. Hoje, os músicos encaram essa fase como parte da própria história da Atropina, servindo como uma transição para um som mais pesado.
+            Entre 2004 e 2008, os integrantes resolveram criar um novo projeto chamado <strong>Legis Edax</strong>, que tocava um metal ainda mais pesado e com letras em inglês, mantendo Murillo Rocha no baixo, Mateus Perotti na bateria e <strong>Leônidas Rübenich</strong> cantando e tocando guitarra até 2007. Entre 2007 e 2008, <strong>Samuel Heemann</strong> assumiu os vocais, enquanto Leônidas permaneceu na banda dedicando-se apenas à guitarra. Com esse nome, lançaram um trabalho chamado <em>“Hideous Manipulation”</em> apenas na internet, até o encerramento do projeto em 2008 por motivos pessoais. Hoje, os músicos encaram essa fase como parte da própria história da Atropina, servindo como uma transição para um som mais pesado.
           </p>
         </section>
 
@@ -110,7 +110,7 @@ export default function HistoriaPage() {
           </p>
 
           <p>
-            Dando seguimento à trajetória, o baterista <strong>Jonas Jacobs</strong> assumiu as baquetas, marcando presença nos shows de estrada e preparando-se para gravar o novo álbum da banda, intitulado <em>Normose A Liturgia da Morte</em>, com início das gravações marcado para este final de ano.
+            Dando seguimento à trajetória, o baterista <strong>Jonas Jacobs</strong> assumiu as baquetas, marcando presença nos shows de estrada e preparando-se para gravar o novo álbum da banda.
           </p>
 
           <div className="mt-8 pt-6 border-t border-[#262626] bg-black/40 p-4 border-l-2 border-[#c8ff00]">
