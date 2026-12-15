@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { Play, Pause, Volume2, Disc, Music, Loader2, ChevronDown, ChevronUp, FileText } from 'lucide-react';
 import { useMusic } from '@/context/MusicContext';
@@ -9,6 +9,10 @@ import { Track } from '@/types';
 
 function formatDisplayTrackTitle(title: string): string {
   return title.replace(/^\d+\s*[-–.]?\s*/, '').trim() || title;
+}
+
+function getTrackUniqueKey(albumTitle: string | undefined, track: Track): string {
+  return track.id || track.src || `${albumTitle || 'album'}-${track.title}`;
 }
 
 export default function DiscographyList() {
@@ -41,6 +45,22 @@ export default function DiscographyList() {
     });
     return list;
   }, [albums]);
+
+  // Abre automaticamente a letra sempre que a música atual mudar (fim da faixa ou botões do player).
+  // Se a nova faixa não tiver letra (ou for instrumental/vinheta), fecha a anterior e não abre nada.
+  useEffect(() => {
+    if (!currentTrack) {
+      setExpandedTrackKey(null);
+      return;
+    }
+
+    const lyricsEntry = getTrackLyrics(currentTrack.album, currentTrack.title);
+    if (lyricsEntry && !lyricsEntry.isInstrumental) {
+      setExpandedTrackKey(getTrackUniqueKey(currentTrack.album, currentTrack));
+    } else {
+      setExpandedTrackKey(null);
+    }
+  }, [currentTrack?.id, currentTrack?.src, currentTrack?.album, currentTrack?.title]);
 
   return (
     <div className="relative z-10 space-y-8">
@@ -105,7 +125,7 @@ export default function DiscographyList() {
                 </h4>
                 <div className="grid grid-cols-1 gap-1.5">
                   {album.tracks.map((track, trackIdx) => {
-                    const trackKey = track.id || `${album.title}-${trackIdx}`;
+                    const trackKey = getTrackUniqueKey(album.title, track);
                     const isThisCurrentTrack = Boolean(
                       currentTrack &&
                         ((Boolean(track.id) && currentTrack.id === track.id) ||
@@ -115,7 +135,7 @@ export default function DiscographyList() {
                     const isThisTrackPlaying = isPlaying && isThisCurrentTrack && !isThisTrackBuffering;
 
                     const lyricsEntry = getTrackLyrics(album.title, track.title);
-                    const hasLyrics = Boolean(lyricsEntry);
+                    const hasLyrics = Boolean(lyricsEntry && !lyricsEntry.isInstrumental);
                     const isExpanded = hasLyrics && expandedTrackKey === trackKey;
                     const displayTitle = formatDisplayTrackTitle(track.title);
 
@@ -158,7 +178,7 @@ export default function DiscographyList() {
                         if (isThisTrackBuffering) return;
                         togglePlay();
                       } else {
-                        if (hasLyrics && !isExpanded) {
+                        if (hasLyrics) {
                           setExpandedTrackKey(trackKey);
                         }
                         startThisTrack();
@@ -189,10 +209,10 @@ export default function DiscographyList() {
                               {String(trackIdx + 1).padStart(2, '0')}
                             </span>
                             <span className="truncate">{displayTitle}</span>
-                            {hasLyrics && (
+                            {lyricsEntry && (
                               <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] uppercase tracking-widest border border-[#8b0000]/60 bg-[#8b0000]/15 text-[#c8ff00]/90 shrink-0">
-                                <FileText size={10} className="text-[#c8ff00]" />
-                                {lyricsEntry?.badgeLabel || (lyricsEntry?.isInstrumental ? 'Instrumental' : 'Letra')}
+                                {hasLyrics && <FileText size={10} className="text-[#c8ff00]" />}
+                                {lyricsEntry.badgeLabel || (lyricsEntry.isInstrumental ? 'Instrumental' : 'Letra')}
                               </span>
                             )}
                           </div>
@@ -299,15 +319,9 @@ export default function DiscographyList() {
                                   </div>
                                 </div>
 
-                                {lyricsEntry.isInstrumental ? (
-                                  <div className="py-4 px-4 border-l-2 border-[#8b0000] bg-[#0c0c0c]/80 font-mono text-xs md:text-sm text-[#c8ff00]/80 uppercase tracking-[0.2em]">
-                                    {lyricsEntry.instrumentalLabel || 'Faixa Instrumental'}
-                                  </div>
-                                ) : (
-                                  <div className="border-l-2 border-[#8b0000]/70 pl-4 md:pl-6 font-body text-sm md:text-base text-[#f5f5f5]/90 leading-relaxed whitespace-pre-line select-text">
-                                    {lyricsEntry.lyrics}
-                                  </div>
-                                )}
+                                <div className="border-l-2 border-[#8b0000]/70 pl-4 md:pl-6 font-body text-sm md:text-base text-[#f5f5f5]/90 leading-relaxed whitespace-pre-line select-text">
+                                  {lyricsEntry.lyrics}
+                                </div>
                               </div>
                             </div>
                           </div>

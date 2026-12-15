@@ -1,67 +1,33 @@
-'use client';
-
-import Image from 'next/image';
-import Link from 'next/link';
-import { NAV_LINKS, SOCIAL_LINKS } from '@/lib/constants';
-import { SocialLinks } from './SocialLinks';
-
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0a0a0a] border-t border-[#1e1e1e] pt-12 pb-24 md:pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          <div className="col-span-1 md:col-span-1 flex flex-col items-center md:items-start">
-            <h3 className="font-heading tracking-widest text-[#c8ff00] mb-2 text-xl">Atropina</h3>
-            <p className="text-[#c8ff00]/80 text-sm text-center md:text-left">
-              Death Metal Brasileiro.
-            </p>
-          </div>
-          
-          <div className="col-span-1 md:col-span-1 flex flex-col items-center md:items-start">
-            <h3 className="font-heading tracking-widest text-[#c8ff00] mb-4 text-xl">Navegação</h3>
-            <ul className="space-y-2 text-center md:text-left">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link 
-                    href={link.href}
-                    className="text-[#c8ff00]/80 hover:text-[#b91c1c] transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="col-span-1 md:col-span-1 flex flex-col items-center md:items-start">
-            <h3 className="font-heading tracking-widest text-[#c8ff00] mb-4 text-xl">Loja</h3>
-            <ul className="space-y-2 text-center md:text-left">
-              <li>
-                <a 
-                  href={SOCIAL_LINKS.merch}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#c8ff00]/80 hover:text-[#b91c1c] transition-colors"
-                >
-                  Merch Oficial
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="col-span-1 md:col-span-1 flex flex-col items-center md:items-start">
-            <h3 className="font-heading tracking-widest text-[#c8ff00] mb-4 text-xl">Redes Sociais</h3>
-            <SocialLinks className="justify-center md:justify-start" />
-          </div>
-        </div>
-        
-        <div className="border-t border-[#1e1e1e] mt-8 pt-8 flex flex-col items-center">
-          <p className="text-[#c8ff00]/80 text-sm text-center">
-            &copy; {currentYear} Atropina. Todos os direitos reservados.
-          </p>
-        </div>
+    <footer className="relative z-10 bg-[#050505]/90 border-t border-[#1a1a1a] py-4 px-6">
+      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-xs font-mono text-[#c8ff00]/70 text-center">
+        <span>&copy; {currentYear} Atropina</span>
+        <span className="hidden sm:inline text-[#8b0000]">•</span>
+        <span>
+          Site criado por <strong className="text-[#c8ff00] font-semibold">Cleomar Schmitzhaus</strong>
+        </span>
+        <span className="hidden sm:inline text-[#8b0000]">•</span>
+        <a
+          href="https://github.com/cleomarschmitzhaus"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-[#c8ff00]/90 hover:text-white underline decoration-[#8b0000] underline-offset-4 hover:decoration-[#c8ff00] transition-colors"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="currentColor"
+            aria-hidden="true"
+            className="text-[#c8ff00] shrink-0"
+          >
+            <path d="M12 0.297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385 0.6 0.113 0.82-0.258 0.82-0.577 0-0.285-0.01-1.04-0.015-2.04-3.338 0.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-0.744 0.084-0.729 0.084-0.729 1.205 0.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495 0.998 0.108-0.776 0.417-1.305 0.76-1.605-2.665-0.3-5.466-1.332-5.466-5.93 0-1.31 0.465-2.38 1.235-3.22-0.135-0.303-0.54-1.523 0.105-3.176 0 0 1.005-0.322 3.3 1.23 0.96-0.267 1.98-0.399 3-0.405 1.02 0.006 2.04 0.138 3 0.405 2.28-1.552 3.285-1.23 3.285-1.23 0.645 1.653 0.24 2.873 0.12 3.176 0.765 0.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92 0.42 0.36 0.81 1.096 0.81 2.22 0 1.606-0.015 2.896-0.015 3.286 0 0.315 0.21 0.69 0.825 0.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+          <span>github.com/cleomarschmitzhaus</span>
+        </a>
       </div>
     </footer>
   );

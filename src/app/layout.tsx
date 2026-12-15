@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import AudioPlayer from '@/components/AudioPlayer';
 import SchemaOrg from '@/components/SchemaOrg';
 import { BackgroundSlideshow } from '@/components/BackgroundSlideshow';
@@ -44,6 +45,7 @@ export default function RootLayout({
           <main className="flex-grow pt-16 relative z-10">
             {children}
           </main>
+          <Footer />
           <AudioPlayer />
         </MusicProvider>
       </body>
