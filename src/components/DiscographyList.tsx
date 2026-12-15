@@ -1,13 +1,29 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Image from 'next/image';
-import { Play, Volume2, Disc, Music, Loader2 } from 'lucide-react';
+import { Play, Pause, Volume2, Disc, Music, Loader2, ChevronDown, ChevronUp, FileText } from 'lucide-react';
 import { useMusic } from '@/context/MusicContext';
+import { getTrackLyrics } from '@/lib/lyrics';
 import { Track } from '@/types';
 
+function formatDisplayTrackTitle(title: string): string {
+  return title.replace(/^\d+\s*[-–.]?\s*/, '').trim() || title;
+}
+
 export default function DiscographyList() {
-  const { currentTrack, isPlaying, isBuffering, albums, isLoadingAlbums, playTrack, togglePlay } = useMusic();
+  const {
+    currentTrack,
+    isPlaying,
+    isBuffering,
+    albums,
+    isLoadingAlbums,
+    playTrack,
+    togglePlay,
+    setIsPlaying,
+  } = useMusic();
+
+  const [expandedTrackKey, setExpandedTrackKey] = useState<string | null>(null);
 
   // Lista com todas as músicas de todos os álbuns combinadas para a playlist contínua
   const allTracks = useMemo(() => {
@@ -67,7 +83,7 @@ export default function DiscographyList() {
           </div>
 
           {/* Detalhes do Álbum e Lista de Músicas */}
-          <div className="flex-grow text-left flex flex-col justify-start">
+          <div className="flex-grow text-left flex flex-col justify-start min-w-0">
             <div className="flex items-baseline gap-3 mb-1">
               <h3 className="font-heading text-3xl md:text-4xl text-[#c8ff00] group-hover:text-[#c8ff00] transition-colors uppercase tracking-wider">
                 {album.title}
@@ -80,7 +96,7 @@ export default function DiscographyList() {
               {album.type && <span className="uppercase">{album.type}</span>}
             </div>
 
-            {/* Lista de Faixas com Play/Pause */}
+            {/* Lista de Faixas com Play/Pause e Gaveta de Letras */}
             {album.tracks && album.tracks.length > 0 ? (
               <div className="mt-2 space-y-2 border-t border-[#1e1e1e] pt-4">
                 <h4 className="text-[11px] font-mono text-[#c8ff00]/60 uppercase tracking-widest mb-2 flex items-center gap-1.5">
@@ -89,60 +105,214 @@ export default function DiscographyList() {
                 </h4>
                 <div className="grid grid-cols-1 gap-1.5">
                   {album.tracks.map((track, trackIdx) => {
-                    const isThisCurrentTrack = currentTrack?.src === track.src;
+                    const trackKey = track.id || `${album.title}-${trackIdx}`;
+                    const isThisCurrentTrack = Boolean(
+                      currentTrack &&
+                        ((Boolean(track.id) && currentTrack.id === track.id) ||
+                          (Boolean(track.src) && currentTrack.src === track.src))
+                    );
                     const isThisTrackBuffering = isBuffering && isThisCurrentTrack;
                     const isThisTrackPlaying = isPlaying && isThisCurrentTrack && !isThisTrackBuffering;
 
+                    const lyricsEntry = getTrackLyrics(album.title, track.title);
+                    const hasLyrics = Boolean(lyricsEntry);
+                    const isExpanded = hasLyrics && expandedTrackKey === trackKey;
+                    const displayTitle = formatDisplayTrackTitle(track.title);
+
+                    const startThisTrack = () => {
+                      const trackToPlay: Track = {
+                        ...track,
+                        album: album.title,
+                        coverUrl: track.coverUrl || album.coverUrl,
+                      };
+                      if (isThisCurrentTrack) {
+                        if (!isPlaying && !isThisTrackBuffering) {
+                          setIsPlaying(true);
+                        }
+                      } else {
+                        playTrack(trackToPlay, allTracks);
+                      }
+                    };
+
+                    const handleRowClick = () => {
+                      if (hasLyrics) {
+                        if (isExpanded) {
+                          setExpandedTrackKey(null);
+                        } else {
+                          setExpandedTrackKey(trackKey);
+                          startThisTrack();
+                        }
+                      } else {
+                        if (isThisCurrentTrack) {
+                          if (isThisTrackBuffering) return;
+                          togglePlay();
+                        } else {
+                          startThisTrack();
+                        }
+                      }
+                    };
+
+                    const handlePlayButtonClick = (e: React.MouseEvent) => {
+                      e.stopPropagation();
+                      if (isThisCurrentTrack) {
+                        if (isThisTrackBuffering) return;
+                        togglePlay();
+                      } else {
+                        if (hasLyrics && !isExpanded) {
+                          setExpandedTrackKey(trackKey);
+                        }
+                        startThisTrack();
+                      }
+                    };
+
                     return (
-                      <button
-                        key={track.id || trackIdx}
-                        onClick={() => {
-                          if (isThisCurrentTrack) {
-                            if (isThisTrackBuffering) return;
-                            togglePlay();
-                          } else {
-                            playTrack(
-                              {
-                                ...track,
-                                album: album.title,
-                                coverUrl: track.coverUrl || album.coverUrl,
-                              },
-                              allTracks
-                            );
-                          }
-                        }}
-                        className={`w-full flex items-center justify-between px-3 py-2 text-left font-mono text-xs border transition-all ${
-                          isThisCurrentTrack
-                            ? 'bg-[#c8ff00]/10 border-[#c8ff00] text-[#c8ff00]'
-                            : 'bg-[#050505]/70 border-[#1a1a1a] text-[#c8ff00]/80 hover:border-[#c8ff00]/50 hover:text-[#c8ff00]'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 truncate">
-                          <span className="text-[#8b0000] font-bold text-[11px] w-5">
-                            {String(trackIdx + 1).padStart(2, '0')}
-                          </span>
-                          <span className="truncate">{track.title}</span>
+                      <div key={trackKey} className="flex flex-col">
+                        <div
+                          role="button"
+                          tabIndex={0}
+                          onClick={handleRowClick}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              handleRowClick();
+                            }
+                          }}
+                          aria-expanded={hasLyrics ? isExpanded : undefined}
+                          className={`w-full flex items-center justify-between px-3 py-2.5 text-left font-mono text-xs border transition-all cursor-pointer select-none ${
+                            isThisCurrentTrack || isExpanded
+                              ? 'bg-[#c8ff00]/10 border-[#c8ff00] text-[#c8ff00]'
+                              : 'bg-[#050505]/70 border-[#1a1a1a] text-[#c8ff00]/80 hover:border-[#c8ff00]/50 hover:text-[#c8ff00]'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 truncate min-w-0">
+                            <span className="text-[#8b0000] font-bold text-[11px] w-5 shrink-0">
+                              {String(trackIdx + 1).padStart(2, '0')}
+                            </span>
+                            <span className="truncate">{displayTitle}</span>
+                            {hasLyrics && (
+                              <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] uppercase tracking-widest border border-[#8b0000]/60 bg-[#8b0000]/15 text-[#c8ff00]/90 shrink-0">
+                                <FileText size={10} className="text-[#c8ff00]" />
+                                {lyricsEntry?.badgeLabel || (lyricsEntry?.isInstrumental ? 'Instrumental' : 'Letra')}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-3 shrink-0 ml-3">
+                            <button
+                              type="button"
+                              onClick={handlePlayButtonClick}
+                              className="flex items-center gap-1.5 px-2 py-0.5 hover:text-[#c8ff00] transition-colors cursor-pointer"
+                              aria-label={isThisTrackPlaying ? `Pausar ${displayTitle}` : `Tocar ${displayTitle}`}
+                            >
+                              {isThisTrackBuffering ? (
+                                <span className="flex items-center gap-1.5 text-[#c8ff00] font-bold text-[11px]">
+                                  <Loader2 size={13} className="animate-spin text-[#c8ff00]" />
+                                  <span className="hidden sm:inline animate-pulse">CARREGANDO...</span>
+                                </span>
+                              ) : isThisTrackPlaying ? (
+                                <span className="flex items-center gap-1.5 text-[#c8ff00] font-bold text-[11px]">
+                                  <Volume2 size={14} className="animate-pulse" />
+                                  <span className="hidden sm:inline">TOCANDO</span>
+                                </span>
+                              ) : isThisCurrentTrack ? (
+                                <span className="flex items-center gap-1.5 text-[#c8ff00]/80 hover:text-[#c8ff00] text-[11px]">
+                                  <Play size={12} />
+                                  <span className="hidden sm:inline">CONTINUAR</span>
+                                </span>
+                              ) : (
+                                <span className="flex items-center gap-1.5 text-neutral-400 hover:text-[#c8ff00] text-[11px]">
+                                  <Play size={12} />
+                                  <span className="hidden sm:inline">TOCAR</span>
+                                </span>
+                              )}
+                            </button>
+
+                            {hasLyrics && (
+                              <span
+                                className={`transition-transform duration-300 ${
+                                  isExpanded ? 'rotate-180 text-[#c8ff00]' : 'text-neutral-500'
+                                }`}
+                                aria-hidden="true"
+                              >
+                                <ChevronDown size={15} />
+                              </span>
+                            )}
+                          </div>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0 ml-3">
-                          {isThisTrackBuffering ? (
-                            <span className="flex items-center gap-1.5 text-[#c8ff00] font-bold text-[11px]">
-                              <Loader2 size={13} className="animate-spin text-[#c8ff00]" />
-                              <span className="hidden sm:inline animate-pulse">CARREGANDO...</span>
-                            </span>
-                          ) : isThisTrackPlaying ? (
-                            <span className="flex items-center gap-1.5 text-[#c8ff00] font-bold text-[11px]">
-                              <Volume2 size={14} className="animate-pulse" />
-                              <span className="hidden sm:inline">TOCANDO</span>
-                            </span>
-                          ) : (
-                            <span className="flex items-center gap-1.5 text-neutral-400 hover:text-[#c8ff00] text-[11px]">
-                              <Play size={12} />
-                              <span className="hidden sm:inline">TOCAR</span>
-                            </span>
-                          )}
-                        </div>
-                      </button>
+                        {/* Painel Expansível para Baixo com a Letra Completa */}
+                        {hasLyrics && lyricsEntry && (
+                          <div
+                            className={`grid transition-all duration-500 ease-out ${
+                              isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                            }`}
+                          >
+                            <div className="overflow-hidden">
+                              <div className="border-x border-b border-[#c8ff00]/40 bg-[#070707]/95 px-5 py-6 md:px-7 md:py-7 shadow-[inset_0_8px_24px_rgba(0,0,0,0.9)]">
+                                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1e1e1e] pb-4 mb-5">
+                                  <div>
+                                    <span className="block font-mono text-[10px] text-[#8b0000] font-bold uppercase tracking-[0.2em]">
+                                      {album.title} • Faixa {String(trackIdx + 1).padStart(2, '0')}
+                                    </span>
+                                    <h5 className="font-heading text-2xl md:text-3xl text-[#c8ff00] uppercase tracking-wider mt-0.5">
+                                      {lyricsEntry.title}
+                                      {lyricsEntry.credit && (
+                                        <span className="ml-2 font-mono text-xs text-[#c8ff00]/60 normal-case tracking-normal">
+                                          ({lyricsEntry.credit})
+                                        </span>
+                                      )}
+                                    </h5>
+                                  </div>
+
+                                  <div className="flex items-center gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={handlePlayButtonClick}
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#8b0000] bg-[#8b0000]/20 hover:bg-[#8b0000] text-[#c8ff00] hover:text-white font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                                    >
+                                      {isThisTrackBuffering ? (
+                                        <>
+                                          <Loader2 size={12} className="animate-spin" />
+                                          <span>Carregando</span>
+                                        </>
+                                      ) : isThisTrackPlaying ? (
+                                        <>
+                                          <Pause size={12} />
+                                          <span>Pausar</span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Play size={12} />
+                                          <span>Ouvir</span>
+                                        </>
+                                      )}
+                                    </button>
+
+                                    <button
+                                      type="button"
+                                      onClick={() => setExpandedTrackKey(null)}
+                                      className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#262626] hover:border-[#c8ff00]/60 text-neutral-400 hover:text-[#c8ff00] font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                                    >
+                                      <span>Fechar</span>
+                                      <ChevronUp size={13} />
+                                    </button>
+                                  </div>
+                                </div>
+
+                                {lyricsEntry.isInstrumental ? (
+                                  <div className="py-4 px-4 border-l-2 border-[#8b0000] bg-[#0c0c0c]/80 font-mono text-xs md:text-sm text-[#c8ff00]/80 uppercase tracking-[0.2em]">
+                                    {lyricsEntry.instrumentalLabel || 'Faixa Instrumental'}
+                                  </div>
+                                ) : (
+                                  <div className="border-l-2 border-[#8b0000]/70 pl-4 md:pl-6 font-body text-sm md:text-base text-[#f5f5f5]/90 leading-relaxed whitespace-pre-line select-text">
+                                    {lyricsEntry.lyrics}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>

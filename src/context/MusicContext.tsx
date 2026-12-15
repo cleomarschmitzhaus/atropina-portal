@@ -43,7 +43,7 @@ export function getAlbumInfo(title: string) {
 }
 
 export function cleanTrackTitle(title: string): string {
-  return title.replace(/^Atropina\s*-\s*.*?\s*-\s*/i, '').trim();
+  return title.replace(/^(?:Atropina|Legis\s+Edax)\s*-\s*.*?\s*-\s*/i, '').trim();
 }
 
 const DISCOGRAPHY_CACHE_KEY = 'atropina_discography_v1';
@@ -61,7 +61,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [playlist, setPlaylist] = useState<Track[]>(SAMPLE_TRACKS);
   const [albums, setAlbums] = useState<Album[]>([]);
   const [isLoadingAlbums, setIsLoadingAlbums] = useState<boolean>(true);
-  const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+  const [currentTrackIndex, setCurrentTrackIndex] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
   const [isMinimized, setIsMinimized] = useState(true);
@@ -154,7 +154,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     return () => controller.abort();
   }, []);
 
-  const currentTrack = playlist.length > 0 ? playlist[currentTrackIndex] || playlist[0] : null;
+  const currentTrack =
+    currentTrackIndex >= 0 && playlist.length > 0 ? playlist[currentTrackIndex] || null : null;
 
   const playTrack = (track: Track, newPlaylist?: Track[]) => {
     let activePlaylist = playlist;
@@ -163,7 +164,9 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       setPlaylist(newPlaylist);
     }
 
-    const index = activePlaylist.findIndex((t) => t.id === track.id || t.src === track.src);
+    const index = activePlaylist.findIndex(
+      (t) => (Boolean(track.id) && t.id === track.id) || (Boolean(track.src) && t.src === track.src)
+    );
     if (index !== -1) {
       setCurrentTrackIndex(index);
     } else {

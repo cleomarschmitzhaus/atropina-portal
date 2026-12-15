@@ -29,6 +29,7 @@ export default function AudioPlayer() {
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const loadedSrcRef = useRef<string | null>(null);
 
   // Volume
   useEffect(() => {
@@ -44,45 +45,32 @@ export default function AudioPlayer() {
     }
   }, [isMuted]);
 
-  // Transição de faixa (currentTrack): carrega nova fonte e inicia streaming
+  // Sincroniza carregamento de faixa e estado Play/Pause sem condições de corrida
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio || !currentTrack?.src) return;
-
-    setLoadError(false);
-    setProgress(0);
-    setCurrentTime(0);
-
-    // Atualiza a fonte de áudio e reinicia buffer
-    audio.src = currentTrack.src;
-    audio.load();
-
-    if (isPlaying) {
-      setIsBuffering(true);
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch((err) => {
-          if (err.name === 'AbortError') return;
-          console.error('Falha ao iniciar faixa:', err);
-          setIsBuffering(false);
-        });
-      }
+    if (!audio || !currentTrack?.src) {
+      loadedSrcRef.current = null;
+      return;
     }
-  }, [currentTrack?.src]);
 
-  // Play / Pause manual
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !currentTrack?.src) return;
+    const isNewTrack = loadedSrcRef.current !== currentTrack.src;
+    if (isNewTrack) {
+      loadedSrcRef.current = currentTrack.src;
+      setLoadError(false);
+      setProgress(0);
+      setCurrentTime(0);
+      audio.src = currentTrack.src;
+      audio.load();
+    }
 
     if (isPlaying) {
-      if (audio.paused) {
+      if (isNewTrack || audio.paused) {
         setIsBuffering(true);
         const playPromise = audio.play();
         if (playPromise !== undefined) {
           playPromise.catch((err) => {
             if (err.name === 'AbortError') return;
-            console.error('Falha ao dar play:', err);
+            console.error('Falha ao reproduzir faixa:', err);
             setIsBuffering(false);
           });
         }
@@ -91,7 +79,7 @@ export default function AudioPlayer() {
       audio.pause();
       setIsBuffering(false);
     }
-  }, [isPlaying]);
+  }, [currentTrack?.src, isPlaying, setIsBuffering]);
 
   if (!currentTrack) {
     return null;
