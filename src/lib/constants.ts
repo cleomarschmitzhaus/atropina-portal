@@ -10,6 +10,10 @@ export const GALLERY_SCRIPT_URL =
   process.env.NEXT_PUBLIC_GALLERY_SCRIPT_URL ||
   'https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSE3CKWZsr3WceVHCpWrOwW-Sv11mg05bs4NyAYw6sRqz6Xq58-8ZbRhppLjEoW6g603CUT07uPtCnDUHDvWHUQBslX4b6HIRQhP4-ecwKKlgYKrIpQFxD9OTUPAKt7a_zPZlF0hqMTzSqVI_3QD-E9ZT9X6HC4tpUNYohTgAC3H3F9yKz9erq_k3mjoAvtbExycRFOHMQQyaRYoop-MsD8fDRXzwwjzk2Bg_5vtw2KIIYOzQBn0N1BCJrQp6YK0qhxX-VVJjPQ6jTohc8eqVEgW-iKsw&lib=Mpl-8RFm9o06wAVCtsTr2tCtfeZesi9Pz';
 
+export const MERCH_SCRIPT_URL =
+  process.env.NEXT_PUBLIC_MERCH_SCRIPT_URL ||
+  'https://script.google.com/macros/s/AKfycbx_ycHBgSLaQ8nku68DRwTltmUmiGEESNtOPhwa4u19qmmz8bedEKBo9z6_IdsouVBg/exec';
+
 export const FALLBACK_BACKGROUNDS = [
   '/backgrounds/DSC_4718.JPG',
   '/backgrounds/DSC_5018.JPG',
@@ -27,13 +31,20 @@ export const SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/atropinametal',
   spotify: 'https://open.spotify.com/intl-pt/artist/0qGHuO9Q7nvPNmtjuDZb8v',
   merch: 'https://www.instagram.com/ladobstore_tt/',
+  merchWhatsapp: 'https://wa.me/5551989519092',
 } as const;
+
+export function getMerchWhatsappUrl(): string {
+  const message = 'Olá! Vim pelo site da Atropina e gostaria de mais informações sobre os produtos da banda.';
+  return `${SOCIAL_LINKS.merchWhatsapp}?text=${encodeURIComponent(message)}`;
+}
 
 export const NAV_LINKS = [
   { label: 'Início', href: '/' },
   { label: 'História', href: '/historia' },
   { label: 'Música', href: '/musica' },
   { label: 'Galeria', href: '/galeria' },
+  { label: 'Merch', href: '/merch' },
 ] as const;
 
 export const PLATFORM_LINKS = [

@@ -43,6 +43,13 @@ export interface Album {
   tracks?: Track[];
 }
 
+export interface MerchItem {
+  id: string;
+  name: string;
+  category?: string;
+  images: string[];
+}
+
 export interface PostFormData {
   title: string;
   slug: string;
