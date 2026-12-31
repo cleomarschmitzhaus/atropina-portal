@@ -94,6 +94,15 @@ export default function Home() {
               Acesse nossa discografia completa, merchs e canais oficiais diretamente na plataforma de sua preferência.
             </p>
             <PlatformLinks className="justify-center" />
+            <div className="mt-8 pt-8 border-t border-[#1e1e1e]">
+              <Link
+                href="/musica"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 sm:px-8 py-3 border border-[#8b0000] bg-[#8b0000]/15 text-[#c8ff00] hover:bg-[#8b0000] hover:text-white uppercase font-heading text-base sm:text-lg tracking-wider sm:tracking-widest transition-all duration-300"
+              >
+                <span>Ouvir Todas as Músicas no Site</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
