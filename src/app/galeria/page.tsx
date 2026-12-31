@@ -37,7 +37,7 @@ export default function GaleriaPage() {
         Galeria
       </h1>
       <p className="text-[#c8ff00]/80 text-center mb-12 max-w-2xl mx-auto">
-        Registros visuais da Atropina
+        Registros da Atropina
       </p>
 
       {loading ? (
