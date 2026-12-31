@@ -40,22 +40,22 @@ export default function MerchPage() {
             href={SOCIAL_LINKS.merch}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:flex-1 lg:w-auto inline-flex items-center justify-center gap-2 bg-[#8b0000] hover:bg-[#b91c1c] text-white font-heading text-lg tracking-widest uppercase px-7 py-3 border border-transparent hover:border-[#c8ff00]/40 transition-all duration-300"
+            className="w-full sm:flex-1 lg:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#8b0000] hover:bg-[#b91c1c] text-white font-heading text-sm sm:text-lg tracking-wider sm:tracking-widest uppercase px-4 sm:px-7 py-3 border border-transparent hover:border-[#c8ff00]/40 transition-all duration-300"
           >
-            <ShoppingBag size={18} />
+            <ShoppingBag size={18} className="shrink-0" />
             <span>Instagram — Lado B Store</span>
-            <ExternalLink size={15} />
+            <ExternalLink size={15} className="shrink-0" />
           </a>
 
           <a
             href={getMerchWhatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:flex-1 lg:w-auto inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#16a34a] text-white border border-[#25D366]/40 hover:border-[#25D366] font-heading text-lg tracking-widest uppercase px-7 py-3 transition-all duration-300"
+            className="w-full sm:flex-1 lg:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#15803d] hover:bg-[#16a34a] text-white border border-[#25D366]/40 hover:border-[#25D366] font-heading text-sm sm:text-lg tracking-wider sm:tracking-widest uppercase px-4 sm:px-7 py-3 transition-all duration-300"
           >
-            <MessageCircle size={18} />
+            <MessageCircle size={18} className="shrink-0" />
             <span>WhatsApp</span>
-            <ExternalLink size={15} />
+            <ExternalLink size={15} className="shrink-0" />
           </a>
         </div>
       </section>
