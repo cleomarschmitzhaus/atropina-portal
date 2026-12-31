@@ -47,12 +47,7 @@ function MerchImage({ src, alt, className, priority }: MerchImageProps) {
   );
 }
 
-const APPAREL_CATEGORIES = new Set(['Camiseta', 'Manga Longa', 'Moletom']);
-
-function getImageLabel(item: MerchItem, index: number): string {
-  if (item.images.length === 2 && item.category && APPAREL_CATEGORIES.has(item.category)) {
-    return index === 0 ? 'Frente' : 'Costas';
-  }
+function getImageLabel(index: number): string {
   return `Foto ${index + 1}`;
 }
 
@@ -94,7 +89,7 @@ function MerchCard({ item, onOpenLightbox }: MerchCardProps) {
       >
         <MerchImage
           src={currentImage}
-          alt={`${item.name} — ${getImageLabel(item, activeIndex)}`}
+          alt={`${item.name} — ${getImageLabel(activeIndex)}`}
           className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
 
@@ -143,14 +138,14 @@ function MerchCard({ item, onOpenLightbox }: MerchCardProps) {
                   key={`${item.id}-tab-${imgUrl}`}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  aria-label={`Ver ${getImageLabel(item, idx)} de ${item.name}`}
+                  aria-label={`Ver ${getImageLabel(idx)} de ${item.name}`}
                   className={`px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
                     idx === activeIndex
                       ? 'bg-[#8b0000] text-white'
                       : 'text-[#c8ff00]/70 hover:text-[#c8ff00]'
                   }`}
                 >
-                  {getImageLabel(item, idx)}
+                  {getImageLabel(idx)}
                 </button>
               ))}
             </div>
@@ -337,7 +332,7 @@ export function MerchShowcase() {
               <div className="relative w-full h-[68vh] sm:h-[72vh] border border-[#1a1a1a] bg-[#050505]">
                 <MerchImage
                   src={lightboxState.item.images[lightboxState.index]}
-                  alt={`${lightboxState.item.name} — ${getImageLabel(lightboxState.item, lightboxState.index)}`}
+                  alt={`${lightboxState.item.name} — ${getImageLabel(lightboxState.index)}`}
                   className="object-contain p-2"
                   priority
                 />
@@ -371,7 +366,7 @@ export function MerchShowcase() {
                   </h4>
                   {lightboxState.item.images.length > 1 && (
                     <p className="font-mono text-xs text-[#c8ff00]/70 uppercase tracking-widest mt-0.5">
-                      {getImageLabel(lightboxState.item, lightboxState.index)} ({lightboxState.index + 1}/
+                      {getImageLabel(lightboxState.index)} ({lightboxState.index + 1}/
                       {lightboxState.item.images.length})
                     </p>
                   )}
