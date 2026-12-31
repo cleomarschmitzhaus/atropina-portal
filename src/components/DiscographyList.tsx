@@ -77,14 +77,15 @@ export default function DiscographyList() {
           className="bg-[#0f0f0f]/50 border border-[#1a1a1a] p-6 md:p-8 flex flex-col md:flex-row gap-8 hover:border-[#8b0000]/60 hover:shadow-[0_0_25px_rgba(139,0,0,0.2)] transition-all duration-300 rounded-sm relative overflow-hidden group"
         >
           {/* Capa do Álbum (Real do Drive ou Fallback estilizado) */}
-          <div className="w-full md:w-52 h-52 bg-[#050505] border border-[#262626] group-hover:border-[#c8ff00] shrink-0 flex items-center justify-center relative overflow-hidden shadow-md transition-all">
+          <div className="w-full max-w-[280px] mx-auto md:mx-0 md:w-52 aspect-square bg-[#050505] border border-[#262626] group-hover:border-[#c8ff00] shrink-0 flex items-center justify-center relative overflow-hidden shadow-md transition-all">
             {album.coverUrl ? (
               <>
                 <Image
                   src={album.coverUrl}
                   alt={`Capa do álbum ${album.title}`}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  referrerPolicy="no-referrer"
+                  className="object-contain group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
               </>
