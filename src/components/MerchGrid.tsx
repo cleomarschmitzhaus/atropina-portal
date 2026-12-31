@@ -172,7 +172,7 @@ function MerchCard({ item, onOpenLightbox }: MerchCardProps) {
             className="w-full inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#8b0000] hover:bg-[#b91c1c] text-white font-heading text-sm sm:text-base tracking-wider sm:tracking-widest uppercase px-3 sm:px-4 py-3 border border-transparent hover:border-[#c8ff00]/40 transition-all duration-300"
           >
             <ShoppingBag size={16} className="shrink-0" />
-            <span>Comprar na Lado B Store</span>
+            <span>Instagram da Lado B Store</span>
             <ExternalLink size={14} className="shrink-0 opacity-80" />
           </a>
 
@@ -180,10 +180,10 @@ function MerchCard({ item, onOpenLightbox }: MerchCardProps) {
             href={getMerchWhatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#15803d] hover:bg-[#16a34a] text-white border border-[#25D366]/40 hover:border-[#25D366] font-heading text-sm tracking-wider sm:tracking-widest uppercase px-3 sm:px-4 py-2.5 transition-all duration-300"
+            className="w-full inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#15803d] hover:bg-[#16a34a] text-white border border-[#25D366]/40 hover:border-[#25D366] font-heading text-sm sm:text-base tracking-wider sm:tracking-widest uppercase px-3 sm:px-4 py-3 transition-all duration-300"
           >
-            <MessageCircle size={15} className="shrink-0" />
-            <span>Pedir pelo WhatsApp</span>
+            <MessageCircle size={16} className="shrink-0" />
+            <span>WhatsApp da Lado B Store</span>
           </a>
         </div>
       </div>
@@ -275,10 +275,10 @@ export function MerchShowcase() {
             href={SOCIAL_LINKS.merch}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#8b0000] hover:bg-[#b91c1c] text-white font-heading text-base sm:text-lg tracking-wider sm:tracking-widest uppercase px-5 sm:px-8 py-3.5 transition-all duration-300"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#8b0000] hover:bg-[#b91c1c] text-white font-heading text-sm sm:text-lg tracking-wider sm:tracking-widest uppercase px-4 sm:px-8 py-3.5 transition-all duration-300"
           >
             <ShoppingBag size={18} className="shrink-0" />
-            <span>Acessar Lado B Store</span>
+            <span>Instagram da Lado B Store</span>
             <ExternalLink size={16} className="shrink-0" />
           </a>
 
@@ -286,10 +286,10 @@ export function MerchShowcase() {
             href={getMerchWhatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#15803d] hover:bg-[#16a34a] text-white border border-[#25D366]/40 hover:border-[#25D366] font-heading text-base sm:text-lg tracking-wider sm:tracking-widest uppercase px-5 sm:px-8 py-3.5 transition-all duration-300"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#15803d] hover:bg-[#16a34a] text-white border border-[#25D366]/40 hover:border-[#25D366] font-heading text-sm sm:text-lg tracking-wider sm:tracking-widest uppercase px-4 sm:px-8 py-3.5 transition-all duration-300"
           >
             <MessageCircle size={18} className="shrink-0" />
-            <span>WhatsApp</span>
+            <span>WhatsApp da Lado B Store</span>
           </a>
         </div>
       </div>
@@ -385,7 +385,7 @@ export function MerchShowcase() {
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#8b0000] hover:bg-[#b91c1c] text-white font-heading text-sm sm:text-base tracking-wider sm:tracking-widest uppercase px-4 sm:px-6 py-3 transition-colors"
                   >
                     <ShoppingBag size={16} className="shrink-0" />
-                    <span>Comprar na Lado B Store</span>
+                    <span>Instagram da Lado B Store</span>
                     <ExternalLink size={14} className="shrink-0" />
                   </a>
 
@@ -396,7 +396,7 @@ export function MerchShowcase() {
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#15803d] hover:bg-[#16a34a] text-white border border-[#25D366]/40 hover:border-[#25D366] font-heading text-sm sm:text-base tracking-wider sm:tracking-widest uppercase px-4 sm:px-6 py-3 transition-colors"
                   >
                     <MessageCircle size={16} className="shrink-0" />
-                    <span>WhatsApp</span>
+                    <span>WhatsApp da Lado B Store</span>
                   </a>
                 </div>
               </div>
